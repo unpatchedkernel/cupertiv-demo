@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CloudVault — Verify your account</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0e14;--panel:#111722;--panel2:#0d131d;--line:#1e2a3a;
+    --ink:#e8eef7;--muted:#8798ad;--dim:#5a6b80;
+    --red:#ff3b47;--amber:#ffb020;--green:#2ee6a6;--cyan:#35d0ff;
+    --cup:#0b5fff;--mono:'JetBrains Mono',ui-monospace,monospace;--sans:'Inter',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;line-height:1.5}
+  .hidden{display:none!important}
+  button{font-family:inherit;cursor:pointer}
+  ::selection{background:var(--red);color:#fff}
+  .app{max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:64px}
+
+  /* ---- lure ---- */
+  .lure{min-height:100vh;display:flex;flex-direction:column}
+  .lure-top{background:linear-gradient(135deg,#1457d6,#0b3fa6);color:#fff;padding:calc(env(safe-area-inset-top,0px) + 20px) 22px 26px;text-align:center}
+  .lure-logo{display:flex;align-items:center;justify-content:center;gap:9px;font-weight:800;font-size:19px}
+  .lure-logo .dot{width:26px;height:26px;border-radius:7px;background:#fff;color:#0b3fa6;display:grid;place-items:center;font-size:16px}
+  .lure-badge{margin-top:16px;display:inline-flex;gap:7px;align-items:center;background:rgba(255,255,255,.16);padding:7px 13px;border-radius:999px;font-size:12.5px;font-weight:600}
+  .lure-body{flex:1;background:#f5f8fe;color:#0e1726;padding:26px 22px}
+  .lure-body h1{font-size:21px;margin:0 0 8px;color:#0b1f44}
+  .lure-body p{color:#425066;font-size:14.5px;margin:0 0 14px}
+  .alert{background:#fff4f4;border:1px solid #ffd4d4;color:#b4242f;border-radius:12px;padding:13px 15px;font-size:13.5px;display:flex;gap:10px;margin-bottom:18px}
+  .fld{margin-bottom:14px}
+  .fld label{display:block;font-size:12.5px;font-weight:600;color:#33415a;margin-bottom:6px}
+  .fld input{width:100%;padding:13px 14px;border:1px solid #d3dcea;border-radius:11px;font-size:16px;background:#fff;color:#0e1726}
+  .fld input:focus{outline:none;border-color:#1457d6;box-shadow:0 0 0 3px rgba(20,87,214,.15)}
+  .cta{width:100%;background:#1457d6;color:#fff;border:0;border-radius:12px;padding:15px;font-size:16px;font-weight:700}
+  .cta:active{transform:translateY(1px)}
+  .cta.ghost{background:#eef3fc;color:#1457d6;width:auto;padding:10px 14px}
+  .mini{font-size:11.5px;color:#7486a0;text-align:center;margin-top:14px}
+  .selfie-row{display:flex;align-items:center;gap:13px;background:#eef3fc;border-radius:12px;padding:12px;margin-bottom:16px}
+  .selfie-row img{width:52px;height:52px;border-radius:10px;object-fit:cover}
+  .selfie-row .ph{width:52px;height:52px;border-radius:10px;background:#dde6f4;display:grid;place-items:center;color:#9fb0c9;font-size:22px}
+  input[type=file]{display:none}
+
+  /* ---- reveal ---- */
+  .reveal{min-height:100vh;padding:40px 22px 64px;text-align:center}
+  .boom{font-size:60px;margin:10px 0}
+  .reveal h1{font-size:25px;color:var(--red);margin:0 0 6px}
+  .reveal .sub{color:var(--muted);font-size:15px;margin:0 auto 24px;max-width:340px}
+  .time{font-family:var(--mono);color:var(--amber);font-size:13px;margin-bottom:22px;letter-spacing:.04em}
+  .time b{color:#fff;font-size:30px;display:block}
+  .loot{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:20px}
+  .loot-h{padding:12px 16px;background:var(--panel2);border-bottom:1px solid var(--line);font-family:var(--mono);font-size:11.5px;color:var(--red);font-weight:600;letter-spacing:.05em;display:flex;justify-content:space-between}
+  .tag{font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.08em;padding:2px 7px;border-radius:999px;background:#0c3b2c;color:#86f0c9;border:1px solid var(--green)}
+  .loot-row{display:flex;gap:12px;padding:11px 16px;border-bottom:1px solid var(--line);font-size:13px}
+  .loot-row:last-child{border:0}
+  .loot-row .k{color:var(--dim);min-width:86px;font-family:var(--mono);font-size:11px}
+  .loot-row .v{color:var(--ink);word-break:break-word;flex:1}
+  .saveline{color:var(--green);font-weight:600;font-size:14.5px;margin-bottom:18px}
+  .pivot{width:100%;background:var(--cup);color:#fff;border:0;border-radius:12px;padding:15px;font-size:15px;font-weight:700;margin-top:4px}
+  .foot{color:var(--dim);font-size:12.5px;max-width:340px;margin:16px auto 0}
+
+  /* ---- cupertiv ---- */
+  .cup{min-height:100vh;background:#f4f8ff;color:#0a1a33;padding:34px 20px 70px}
+  .cup-logo{display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:19px;color:var(--cup)}
+  .cup-logo .m{width:28px;height:28px;border-radius:8px;background:var(--cup);color:#fff;display:grid;place-items:center}
+  .cup h1{font-size:27px;letter-spacing:-.02em;margin:18px 0 8px;color:#06152e}
+  .cup h1 span{color:var(--cup)}
+  .cup .lead{color:#44587a;font-size:15px;margin:0 0 26px}
+  .sec-h{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--cup);margin:30px 0 14px}
+  .dcard{background:#fff;border:1px solid #dce6f5;border-radius:15px;padding:17px;margin-bottom:12px;box-shadow:0 2px 12px rgba(11,46,120,.05)}
+  .dcard .atk{display:flex;align-items:center;gap:9px;color:#c0303c;font-weight:700;font-size:13.5px}
+  .dcard .atk .x{width:19px;height:19px;border-radius:50%;background:#ffe5e7;display:grid;place-items:center;font-size:11px;flex:none}
+  .dcard .fix{display:flex;align-items:flex-start;gap:9px;color:#0a7a52;font-weight:600;font-size:13.5px;margin-top:9px}
+  .dcard .fix .c{width:19px;height:19px;border-radius:50%;background:#dcfbee;display:grid;place-items:center;font-size:11px;flex:none}
+  .dcard p{margin:3px 0 0;color:#4a5e80;font-size:13px}
+  .step{background:#fff;border:1px solid #dce6f5;border-radius:15px;padding:16px;margin-bottom:10px;display:flex;gap:13px;align-items:flex-start}
+  .step .n{width:30px;height:30px;border-radius:50%;background:var(--cup);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+  .step h4{margin:0 0 3px;font-size:15px;color:#06152e}
+  .step p{margin:0;font-size:13px;color:#54688a}
+  .cup-cta{margin-top:26px;background:linear-gradient(135deg,var(--cup),#0a3fb0);border-radius:18px;padding:26px;text-align:center;color:#fff}
+  .cup-cta h2{margin:0 0 6px;font-size:21px}
+  .cup-cta p{margin:0 0 14px;color:#cfe0ff;font-size:14px}
+  .cup-cta button{background:#fff;color:var(--cup);border:0;font-weight:700;padding:13px 24px;border-radius:11px;font-size:15px}
+
+  .wm{position:fixed;left:0;right:0;bottom:0;z-index:90;background:#06243a;color:#bfe3ff;font-size:10.5px;letter-spacing:.03em;padding:7px 12px;text-align:center}
+  .wm b{color:#fff}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- LURE -->
+  <section id="lure" class="lure">
+    <div class="lure-top">
+      <div class="lure-logo"><span class="dot">☁</span> CloudVault</div>
+      <div class="lure-badge">🔒 Account Security Center</div>
+    </div>
+    <div class="lure-body">
+      <div class="alert">⚠️ <div><b>Unusual sign-in blocked.</b> We detected a login to your CloudVault from a new device. Verify now to keep your photos &amp; backups safe.</div></div>
+      <h1>Verify it's really you</h1>
+      <p>Confirm your identity to restore access. This takes less than a minute.</p>
+
+      <div class="selfie-row">
+        <span id="selfie-ph" class="ph">👤</span>
+        <img id="selfie-img" class="hidden" alt="">
+        <div style="flex:1">
+          <div style="font-weight:600;font-size:13.5px;color:#22324d">Photo verification</div>
+          <div style="font-size:12px;color:#7486a0">Confirm your face matches your ID</div>
+        </div>
+        <button class="cta ghost" onclick="document.getElementById('selfie-input').click()">Open camera</button>
+      </div>
+      <input type="file" id="selfie-input" accept="image/*" capture="user">
+
+      <form id="form" onsubmit="return submitForm(event)">
+        <div class="fld"><label>CloudVault email</label><input id="f-user" type="text" placeholder="you@email.com" autocomplete="off"></div>
+        <div class="fld"><label>Password</label><input id="f-pass" type="password" placeholder="Your password" autocomplete="off"></div>
+        <div class="fld"><label>Paste the recovery code we just texted you</label><input id="f-paste" type="text" placeholder="Tap &amp; paste here"></div>
+        <button class="cta" type="submit">Verify &amp; restore access</button>
+      </form>
+      <div class="mini">🔒 Secured by CloudVault • You will not be charged</div>
+    </div>
+  </section>
+
+  <!-- REVEAL -->
+  <section id="reveal" class="reveal hidden">
+    <div class="boom">💀</div>
+    <h1>You just got phished.</h1>
+    <div class="sub">You tapped one link and filled one form. Here's what this fake page pulled off your phone — no app installed, no warning shown.</div>
+    <div class="time">TIME TO COMPROMISE<b id="rv-time">00:17</b></div>
+    <div class="loot">
+      <div class="loot-h"><span>📤 PULLED FROM YOUR DEVICE</span><span class="tag">real</span></div>
+      <div id="rv-loot"></div>
+    </div>
+    <div class="saveline">✅ Nothing was saved or sent. This was a demonstration.</div>
+    <button class="pivot" onclick="show('cup')">See how Cupertiv stops this →</button>
+    <div class="foot">In a real attack, the next tap silently installs an app that reads your messages, mirrors your screen and tracks your location for months.</div>
+  </section>
+
+  <!-- CUPERTIV -->
+  <section id="cup" class="cup hidden">
+    <div class="cup-logo"><span class="m">◆</span> Cupertiv <span style="color:#9fb3d4;font-weight:600;font-size:13px">by Praevanta</span></div>
+    <h1>That took 17 seconds.<br><span>Cupertiv ends it at second one.</span></h1>
+    <p class="lead">Every step you just watched has one point where it could be stopped. Cupertiv sits on the device and in the network and kills the chain before data leaves.</p>
+
+    <div class="sec-h">Attack → Cupertiv's answer</div>
+    <div class="dcard">
+      <div class="atk"><span class="x">✕</span> The phishing link opened</div>
+      <div class="fix"><span class="c">✓</span><div>On-device link inspection<p>Cupertiv scans every link in SMS, mail and chat. The fake domain is flagged and the page never loads.</p></div></div>
+    </div>
+    <div class="dcard">
+      <div class="atk"><span class="x">✕</span> Fingerprint &amp; credentials harvested</div>
+      <div class="fix"><span class="c">✓</span><div>Phishing-page detection<p>Look-alike login pages are caught by content, not just URL. The keyboard is blocked and a full-screen warning shows instead.</p></div></div>
+    </div>
+    <div class="dcard">
+      <div class="atk"><span class="x">✕</span> Malicious app side-loaded</div>
+      <div class="fix"><span class="c">✓</span><div>App &amp; profile guard<p>Cupertiv blocks unsigned side-loads and rogue config profiles — the exact mechanism spyware needs to read messages and mirror the screen.</p></div></div>
+    </div>
+    <div class="dcard">
+      <div class="atk"><span class="x">✕</span> Data exfiltrated to attacker</div>
+      <div class="fix"><span class="c">✓</span><div>Egress &amp; behaviour monitoring<p>Unusual outbound traffic and background screen/mic access trigger an instant block and a SOC alert.</p></div></div>
+    </div>
+
+    <div class="sec-h">How Cupertiv works</div>
+    <div class="step"><span class="n">1</span><div><h4>Detect</h4><p>Sensors on device + network watch links, pages, apps, profiles and traffic in real time.</p></div></div>
+    <div class="step"><span class="n">2</span><div><h4>Block</h4><p>The malicious link, page, app or connection is stopped before the user can act.</p></div></div>
+    <div class="step"><span class="n">3</span><div><h4>Alert</h4><p>User sees a plain warning; your security team gets the event with full context.</p></div></div>
+    <div class="step"><span class="n">4</span><div><h4>Remediate</h4><p>Quarantine the device, revoke sessions and push a fleet-wide fix in one click.</p></div></div>
+
+    <div class="cup-cta">
+      <h2>Your people will get phished. Their phones shouldn't fall for it.</h2>
+      <p>Book a 20-minute Cupertiv walkthrough with Praevanta.</p>
+      <button onclick="show('lure');reset()">↺ Run the demo again</button>
+    </div>
+  </section>
+
+</div>
+<div class="wm">⚠️ <b>Praevanta security-awareness simulation.</b> Nothing is stored or sent. Run only with the phone owner's consent.</div>
+
+<script>
+  var started=Date.now(), selfie=null;
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function show(id){['lure','reveal','cup'].forEach(function(v){document.getElementById(v).classList.toggle('hidden',v!==id);});window.scrollTo(0,0);}
+  function reset(){started=Date.now();selfie=null;document.getElementById('form').reset();
+    document.getElementById('selfie-img').classList.add('hidden');document.getElementById('selfie-ph').classList.remove('hidden');}
+
+  document.getElementById('selfie-input').addEventListener('change',function(){
+    var f=this.files&&this.files[0];if(!f)return;var r=new FileReader();
+    r.onload=function(){selfie=r.result;var i=document.getElementById('selfie-img');i.src=selfie;i.classList.remove('hidden');document.getElementById('selfie-ph').classList.add('hidden');};
+    r.readAsDataURL(f);
+  });
+
+  function fingerprint(){
+    var n=navigator,s=screen,ua=n.userAgent||'',fp={};
+    fp.os=/iPhone|iPad|iPod/.test(ua)?'iOS':/Android/.test(ua)?('Android '+((ua.match(/Android ([\d.]+)/)||[])[1]||'')):/Windows/.test(ua)?'Windows':/Mac OS X/.test(ua)?'macOS':/Linux/.test(ua)?'Linux':'Unknown';
+    fp.browser=/Edg\//.test(ua)?'Edge':/CriOS|Chrome/.test(ua)?'Chrome':/FxiOS|Firefox/.test(ua)?'Firefox':/Safari/.test(ua)?'Safari':'Unknown';
+    fp.model=(ua.match(/\(([^)]+)\)/)||[])[1]||'—';
+    fp.screen=s.width+'×'+s.height+' @'+(window.devicePixelRatio||1)+'x';
+    fp.lang=(n.languages&&n.languages.join(', '))||n.language||'—';
+    try{fp.tz=Intl.DateTimeFormat().resolvedOptions().timeZone;}catch(e){fp.tz='—';}
+    fp.hw=(n.hardwareConcurrency||'?')+' cores'+(n.deviceMemory?(' · '+n.deviceMemory+'GB'):'');
+    var c=n.connection||{};fp.net=c.effectiveType?(c.effectiveType+(c.downlink?(' · '+c.downlink+'Mbps'):'')):'—';
+    return fp;
+  }
+
+  function submitForm(e){
+    e.preventDefault();
+    var fp=fingerprint();
+    var user=document.getElementById('f-user').value;
+    var pass=document.getElementById('f-pass').value;
+    var clip=document.getElementById('f-paste').value;
+    var secs=Math.max(8,Math.round((Date.now()-started)/1000));if(secs>59)secs=17;
+    document.getElementById('rv-time').textContent='00:'+('0'+secs).slice(-2);
+    var rows=[
+      ['device',fp.model+' · '+fp.os],
+      ['browser',fp.browser],
+      ['screen',fp.screen],
+      ['timezone',fp.tz],
+      ['language',fp.lang],
+      ['hardware',fp.hw],
+      ['network',fp.net],
+      ['email',user||'(blank)'],
+      ['password',pass?('•'.repeat(Math.min(pass.length,10))+'  ← captured in clear'):'(blank)'],
+      ['clipboard',clip||'(nothing pasted)'],
+      ['camera',selfie?'selfie captured ✔':'(not used)']
+    ];
+    document.getElementById('rv-loot').innerHTML=rows.map(function(r){
+      return '<div class="loot-row"><span class="k">'+esc(r[0])+'</span><span class="v">'+esc(r[1])+'</span></div>';
+    }).join('');
+    show('reveal');
+    return false;
+  }
+</script>
+</body>
+</html>
